@@ -1,0 +1,127 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#111111,#f1f0ea);--mute:light-dark(#5a5954,#a8a79f);--line:light-dark(#dcdad2,#34353a);--panel:light-dark(#f6f5ef,#1a1b1e);--paper:light-dark(#ffffff,#18191c);--yel:#ffc400;--yelsoft:light-dark(#fff4c7,#3a3008);--red:light-dark(#c8260f,#ff6b55);--redsoft:light-dark(#fde7e3,#3a1712)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit}
+a{color:inherit}
+h1{font:400 clamp(28px,5vw,38px)/1.1 "Black Han Sans",sans-serif;margin:0 0 6px}
+h2{font:400 20px/1.2 "Black Han Sans",sans-serif;margin:28px 0 10px}
+.sub{color:var(--mute);margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--yel);color:#111;border-color:#111}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-width:1.5px}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select,textarea{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;font-size:16px;background:var(--paper);color:var(--ink);width:100%}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:700}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+.box .h{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:20px}
+.notice{background:var(--panel);border-left:4px solid var(--yel);padding:10px 14px;font-size:14px;margin:12px 0 0}
+.error{background:var(--redsoft);border-left:4px solid var(--red);padding:10px 14px;font-size:14px;margin:12px 0 0}
+.empty{padding:24px 16px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:10px}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--panel);border:1px solid var(--line)}
+.pill.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.act{background:var(--yel);color:#111;border-color:#111}
+.pill.no{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* 로그인 */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--yel);color:#111}
+.lg{width:min(420px,100%)}
+.mark{display:flex;gap:8px;align-items:center;font-weight:700}
+.mark i{width:20px;height:20px;background:repeating-linear-gradient(-45deg,#111 0 4px,var(--yel) 4px 8px);border:2px solid #111;display:inline-block}
+.lg h1{font-size:clamp(36px,8vw,48px);margin:14px 0 8px}
+.lg p{margin:0 0 24px}
+.lg .card{background:#fff;color:#111;border:2px solid #111;border-radius:12px;padding:18px;box-shadow:6px 6px 0 #111;display:grid;gap:12px}
+.lg .card input{background:#fff;color:#111;border-color:#bbb}
+.kakao{background:#fee500;color:#191600;border:0}
+.or{text-align:center;font-size:13px;color:#555}
+.agree{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;font-size:14px;cursor:pointer}
+.agree input{width:22px;height:22px;min-height:0;padding:0;margin:1px 0 0;accent-color:#111}
+.agree b{display:block}
+.agree small{display:block;color:#555;line-height:1.45}
+.agree a{font-size:13px;font-weight:700}
+.agree.all{padding-bottom:12px;border-bottom:1.5px solid #ddd}
+.legal{font-size:12.5px;text-align:center;margin-top:18px}
+.legal a{margin:0 6px}
+
+/* 약관·처리방침 */
+.doc{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+.doc h1{margin-bottom:12px}
+.doc h2{margin-top:32px}
+.doc table{margin:10px 0}
+.doc .draft{background:var(--yelsoft);border:2px solid var(--yel);border-radius:10px;padding:12px 14px;font-size:14px}
+
+/* 포털 셸 */
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.rail{background:#111;color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.rail .brand{font:400 20px "Black Han Sans",sans-serif;padding:0 8px 18px;display:flex;gap:8px;align-items:center}
+.rail .brand i{width:16px;height:16px;background:repeating-linear-gradient(-45deg,#111 0 3px,var(--yel) 3px 6px);border:2px solid var(--yel);display:inline-block}
+.tab{display:flex;align-items:center;gap:10px;color:#d8d7d0;text-decoration:none;padding:11px 10px;border-radius:8px;font-weight:700}
+.tab svg{width:22px;height:22px;flex:none}
+.tab[aria-current=page]{background:var(--yel);color:#111}
+.who{margin-top:auto;font-size:13px;color:#bdbcb5;padding:10px}
+.who .btn{margin-top:8px;color:#fff;border-color:#555}
+main{padding:28px clamp(16px,4vw,44px) 96px;max-width:920px;width:100%}
+.mobhead{display:none;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:14px;color:var(--mute)}
+
+/* 홈 */
+.next{background:var(--yel);color:#111;border:2px solid #111;border-radius:12px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;box-shadow:6px 6px 0 #111}
+.next .d{font:400 clamp(48px,11vw,72px)/.9 "Black Han Sans",sans-serif;grid-row:span 3}
+.next .k{font-size:14px;font-weight:700}
+.next .t{font:400 22px/1.2 "Black Han Sans",sans-serif}
+.next .m{font-size:14px}
+.plate{border:2px solid var(--ink);border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.plate b{font:400 20px "Black Han Sans",sans-serif}
+.big{font:400 30px/1.1 "Black Han Sans",sans-serif;margin:4px 0}
+.big.no{color:var(--red)}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.todo li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+.todo li .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid var(--ink)}
+.todo li.need{border-color:var(--yel);background:var(--yelsoft)}
+.todo li.rej{border-color:var(--red);background:var(--redsoft)}
+.todo li.done .n{background:var(--ink);color:var(--bg)}
+.todo small{display:block;color:var(--mute);font-size:13px}
+.todo li.rej small{color:var(--red)}
+.prog{height:10px;background:var(--panel);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0 18px}
+.prog i{display:block;height:100%;background:var(--ink)}
+.cons{display:flex;gap:14px;align-items:center}
+.cons .av{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--yel);display:grid;place-items:center;font:400 18px "Black Han Sans",sans-serif;flex:none}
+
+/* 진단 */
+.hist{display:grid;gap:10px}
+.hrow{display:grid;grid-template-columns:6.5em minmax(0,1fr) 8em;gap:10px;align-items:center;font-size:14px}
+.hrow .tr{position:relative;height:24px;background:var(--panel);border-radius:3px}
+.hrow .tr i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:3px}
+.hrow .tr i.no{background:var(--red)}
+.hrow .tr s{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--yel);outline:1px solid #111;text-decoration:none}
+.hrow span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px;font-variant-numeric:tabular-nums}
+.sum span:nth-child(even){text-align:right;white-space:nowrap}
+.sum .tot{font-weight:700;border-top:1px solid var(--line);padding-top:6px}
+
+/* 플랜 */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px}
+.plan{border:2px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.plan.rec{border-color:var(--ink);box-shadow:6px 6px 0 var(--yel)}
+.plan h3{margin:0;font:400 22px "Black Han Sans",sans-serif}
+.plan ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:4px;flex:1}
+
+/* 직원 화면 */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 6px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.staffwrap{max-width:1200px}
+
+@media(max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;bottom:0;left:0;right:0;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:10;gap:0}
+  .rail .brand,.who{display:none}
+  .tab{flex-direction:column;gap:2px;font-size:11.5px;padding:6px 8px;flex:1;text-align:center}
+  main{padding-top:20px}
+  .mobhead{display:flex}
+}
