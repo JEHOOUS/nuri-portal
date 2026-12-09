@@ -9,6 +9,10 @@ export async function GET(request: Request) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(`${origin}/portal`);
+    console.error('[auth/callback] exchange failed:', error.code ?? '', error.message);
+  } else {
+    // 코드 대신 오류가 왔을 때 (예: 사용자가 동의를 취소함)
+    console.error('[auth/callback] no code:', searchParams.get('error') ?? '', searchParams.get('error_description') ?? '');
   }
   return NextResponse.redirect(`${origin}/login?error=link`);
 }
