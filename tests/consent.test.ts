@@ -22,3 +22,11 @@ test('동의하지 않음(agreed=false)으로 남긴 필수 항목은 빠진 것
   const rows = required.map((item, i) => ({ item, version: CONSENT_VERSION, agreed: i !== 0 }));
   assert.deepEqual(missingRequired(rows).map((i) => i.id), [required[0]]);
 });
+
+test('국외 이전과 소식 수신은 선택 항목이라 동의하지 않아도 이용할 수 있다', () => {
+  assert.ok(!required.includes('privacy_overseas'));
+  assert.ok(!required.includes('marketing'));
+  const rows = required.map((item) => ({ item, version: CONSENT_VERSION, agreed: true }));
+  rows.push({ item: 'privacy_overseas', version: CONSENT_VERSION, agreed: false });
+  assert.equal(missingRequired(rows).length, 0);
+});

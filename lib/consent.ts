@@ -35,15 +35,15 @@ export const CONSENT_ITEMS: ConsentItem[] = [
   },
   {
     id: 'privacy_overseas',
-    required: true,
+    required: false,
     title: '개인정보 국외 이전 동의',
-    summary: '로그인 안내 메일 발송을 위해 이메일 주소가 메일 발송 업체(Resend, 미국 회사·일본 서버)로 전송되고 30일간 보관됩니다.',
+    summary: '이메일 로그인과 안내 메일 발송을 위해 이메일 주소가 메일 발송 업체(Resend, 미국 회사·일본 서버)로 전송되고 30일간 보관됩니다. 동의하지 않으면 카카오 로그인으로 이용할 수 있고, 메일 안내는 받지 않습니다.',
     link: '/privacy#overseas',
   },
   {
     id: 'marketing',
     required: false,
-    title: '면허 관리 소식 수신 동의 (선택)',
+    title: '면허 관리 소식 수신 동의',
     summary: '법령 개정, 신고 기한 안내 등 소식을 이메일·카카오톡으로 받습니다. 동의하지 않아도 포털을 이용할 수 있습니다.',
   },
 ];

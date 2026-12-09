@@ -27,7 +27,7 @@ export default async function ConsentPage() {
               <input type="checkbox" name={i.id} data-consent required={i.required} />
               <span>
                 <b>
-                  {i.required ? '(필수) ' : ''}
+                  {i.required ? '(필수) ' : '(선택) '}
                   {i.title}
                 </b>
                 <small>{i.summary}</small>
