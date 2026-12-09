@@ -33,13 +33,12 @@
 1. vercel.com에 가입합니다. GitHub 계정으로 가입하면 저장소 연결이 쉽습니다.
 2. **Add New → Project**를 누르고 GitHub 저장소를 선택합니다.
 3. **Root Directory**는 비워 둡니다. 저장소(`JEHOOUS/nuri-portal`) 최상위가 곧 포털 폴더입니다. Framework는 Next.js로 자동 인식됩니다.
-4. **Environment Variables**에 3개를 넣습니다. Type은 **Config**로 고릅니다. `NEXT_PUBLIC_` 변수는 Secret으로 저장되지 않습니다.
+4. **Environment Variables**에 2개를 넣습니다. (`NEXT_PUBLIC_SITE_URL`은 더 이상 쓰지 않습니다. 로그인은 접속한 주소로 돌아옵니다.) Type은 **Config**로 고릅니다. `NEXT_PUBLIC_` 변수는 Secret으로 저장되지 않습니다.
 
    | 이름 | 값 |
    | --- | --- |
    | `NEXT_PUBLIC_SUPABASE_URL` | `https://tvdotueorukzablslsxy.supabase.co` |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `.env.local` 2번째 줄의 `=` 뒤 값 (`eyJ`로 시작하는 공개용 anon 키) |
-   | `NEXT_PUBLIC_SITE_URL` | 지금은 `https://nuri-portal.vercel.app`, 도메인 연결 후 `https://portal.nuriworld.kr` |
 
    **service_role 키는 절대 넣지 마세요.** 이 앱은 그 키를 쓰지 않습니다.
    환경변수를 바꾼 뒤에는 **다시 배포**해야 반영됩니다. 이 변수들은 빌드할 때 코드에 들어갑니다.

@@ -2,7 +2,9 @@
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
-const site = () => process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
+// 지금 접속한 주소로 돌아옵니다. 로그인 시작과 끝이 같은 주소여야 로그인 쿠키가 이어집니다.
+// (vercel.app 주소와 portal.nuriworld.kr 어느 쪽으로 들어와도 동작)
+const site = () => window.location.origin;
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
