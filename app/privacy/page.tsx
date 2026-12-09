@@ -3,14 +3,12 @@ import { CONSENT_VERSION } from '@/lib/consent';
 
 export const metadata: Metadata = { title: '개인정보 처리방침 | 누리 고객 포털' };
 
-// 초안입니다. [대괄호] 부분을 채우고 전문가 검토를 받은 뒤 CONSENT_VERSION 과 시행일을 바꾸세요.
+// 문안을 바꾸면 lib/consent.ts 의 CONSENT_VERSION 과 아래 시행일을 함께 바꾸세요. 고객에게 다시 동의를 받습니다.
 export default function PrivacyPage() {
   return (
     <article className="doc">
       <h1>개인정보 처리방침</h1>
-      <p className="draft" role="note">
-        <b>초안</b> — 정식 시행 전 문서입니다. [대괄호] 항목은 확정되지 않았습니다. (문서 버전 {CONSENT_VERSION})
-      </p>
+      <p className="version">시행일 2026년 12월 10일 · 문서 버전 {CONSENT_VERSION}</p>
       <p>
         누리기업진단(이하 &lsquo;회사&rsquo;)은 「개인정보 보호법」에 따라 고객의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위해 다음과 같이 처리방침을 둡니다.
       </p>
@@ -37,13 +35,13 @@ export default function PrivacyPage() {
               <td>필수</td>
               <td>회사명, 사업자등록번호, 대표자명, 보유 면허</td>
               <td>건설업·전기공사업·정보통신공사업 등 면허 관리와 기업진단</td>
-              <td>계약 종료 후 [○]년</td>
+              <td>계약 종료 후 5년</td>
             </tr>
             <tr>
               <td>필수</td>
               <td>제출 서류(재무제표, 예금잔액증명 등)</td>
               <td>실질자본 진단, 신고 대행</td>
-              <td>계약 종료 후 [○]년</td>
+              <td>계약 종료 후 5년</td>
             </tr>
             <tr>
               <td>선택</td>
@@ -55,7 +53,7 @@ export default function PrivacyPage() {
               <td>자동</td>
               <td>접속 기록, IP 주소</td>
               <td>보안, 부정 이용 방지</td>
-              <td>[○]년</td>
+              <td>1년</td>
             </tr>
           </tbody>
         </table>
@@ -81,8 +79,8 @@ export default function PrivacyPage() {
               <td>웹 서비스 운영 (처리 서버: 대한민국 서울)</td>
             </tr>
             <tr>
-              <td>[메일 발송 업체]</td>
-              <td>로그인·안내 메일 발송</td>
+              <td>Plus Five Five, Inc. (서비스명 Resend)</td>
+              <td>로그인·안내 메일 발송 (발송 서버: 일본 도쿄)</td>
             </tr>
           </tbody>
         </table>
@@ -94,11 +92,11 @@ export default function PrivacyPage() {
           <tbody>
             <tr>
               <th>이전받는 자</th>
-              <td>[메일 발송 업체명] ([연락처])</td>
+              <td>Plus Five Five, Inc. (서비스명 Resend, 연락처 support@resend.com)</td>
             </tr>
             <tr>
               <th>이전 국가</th>
-              <td>[미국]</td>
+              <td>일본(메일 발송 서버, 도쿄), 미국(회사 소재지)</td>
             </tr>
             <tr>
               <th>이전 시기·방법</th>
@@ -114,7 +112,7 @@ export default function PrivacyPage() {
             </tr>
             <tr>
               <th>보유 기간</th>
-              <td>[발송 후 ○일]</td>
+              <td>발송 후 30일 (발송 기록 보관 기간)</td>
             </tr>
           </tbody>
         </table>
@@ -135,12 +133,12 @@ export default function PrivacyPage() {
 
       <h2>8. 개인정보 보호책임자</h2>
       <p>
-        성명: [ ] · 직책: [ ] · 연락처: [ ]
+        성명: 제충호 · 직책: 대표 · 연락처: 010-8695-0537
       </p>
       <p>개인정보 침해 신고: 개인정보침해신고센터(국번 없이 118), 개인정보분쟁조정위원회(1833-6972)</p>
 
       <h2>9. 시행일</h2>
-      <p>이 처리방침은 [2027년 ○월 ○일]부터 시행합니다.</p>
+      <p>이 처리방침은 2026년 12월 10일부터 시행합니다.</p>
     </article>
   );
 }

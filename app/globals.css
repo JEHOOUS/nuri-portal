@@ -52,7 +52,7 @@ label.f{display:grid;gap:6px;font-size:14px;font-weight:700}
 .doc h1{margin-bottom:12px}
 .doc h2{margin-top:32px}
 .doc table{margin:10px 0}
-.doc .draft{background:var(--yelsoft);border:2px solid var(--yel);border-radius:10px;padding:12px 14px;font-size:14px}
+.doc .version{color:var(--mute);font-size:13px;margin:-4px 0 16px}
 
 /* 포털 셸 */
 .app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}

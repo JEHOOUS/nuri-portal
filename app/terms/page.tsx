@@ -3,14 +3,12 @@ import { CONSENT_VERSION } from '@/lib/consent';
 
 export const metadata: Metadata = { title: '이용약관 | 누리 고객 포털' };
 
-// 초안입니다. 전문가 검토 후 확정하세요.
+// 문안을 바꾸면 lib/consent.ts 의 CONSENT_VERSION 과 부칙의 시행일을 함께 바꾸세요.
 export default function TermsPage() {
   return (
     <article className="doc">
       <h1>서비스 이용약관</h1>
-      <p className="draft" role="note">
-        <b>초안</b> — 정식 시행 전 문서입니다. [대괄호] 항목은 확정되지 않았습니다. (문서 버전 {CONSENT_VERSION})
-      </p>
+      <p className="version">시행일 2026년 12월 10일 · 문서 버전 {CONSENT_VERSION}</p>
 
       <h2>제1조 (목적)</h2>
       <p>이 약관은 누리기업진단(이하 &lsquo;회사&rsquo;)이 제공하는 누리 고객 포털(이하 &lsquo;포털&rsquo;)의 이용 조건과 절차를 정합니다.</p>
@@ -34,13 +32,13 @@ export default function TermsPage() {
       <p>고객은 언제든 문의하기로 탈퇴를 요청할 수 있습니다. 탈퇴 후 자료는 개인정보 처리방침의 보유 기간에 따라 처리합니다.</p>
 
       <h2>제8조 (책임의 제한)</h2>
-      <p>[회사의 고의 또는 중과실이 없는 서비스 장애, 고객이 제출한 자료의 오류로 생긴 손해에 대한 책임 범위 — 검토 후 기재]</p>
+      <p>회사는 천재지변, 회사의 고의 또는 중대한 과실이 없는 서비스 장애, 고객이 제출한 자료의 오류나 누락으로 생긴 손해에 대해서는 책임을 지지 않습니다.</p>
 
       <h2>제9조 (분쟁 해결)</h2>
-      <p>이 약관에 관한 분쟁은 대한민국 법을 따르며, 관할 법원은 [ ]으로 합니다.</p>
+      <p>이 약관에 관한 분쟁은 대한민국 법을 따르며, 관할 법원은 민사소송법에 따른 법원으로 합니다.</p>
 
       <h2>부칙</h2>
-      <p>이 약관은 [2027년 ○월 ○일]부터 시행합니다.</p>
+      <p>이 약관은 2026년 12월 10일부터 시행합니다.</p>
     </article>
   );
 }

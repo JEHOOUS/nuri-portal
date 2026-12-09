@@ -1,7 +1,7 @@
 // 개인정보 동의 항목과 현재 문서 버전.
 // 처리방침·약관 문안을 고치면 CONSENT_VERSION 을 올리세요. 다음 로그인 때 고객에게 다시 동의를 받습니다.
 
-export const CONSENT_VERSION = '2026-12-09-draft';
+export const CONSENT_VERSION = '2026-12-10';
 
 export type ConsentItem = {
   id: 'privacy_collect' | 'privacy_outsource' | 'privacy_overseas' | 'terms' | 'marketing';
@@ -30,14 +30,14 @@ export const CONSENT_ITEMS: ConsentItem[] = [
     id: 'privacy_outsource',
     required: true,
     title: '개인정보 처리 위탁 동의',
-    summary: '자료 저장(Supabase, 서울), 웹 서비스 운영(Vercel), 메일 발송을 외부 업체에 맡깁니다.',
+    summary: '자료 저장(Supabase, 서울), 웹 서비스 운영(Vercel, 서울), 메일 발송(Resend)을 외부 업체에 맡깁니다.',
     link: '/privacy#outsource',
   },
   {
     id: 'privacy_overseas',
     required: true,
     title: '개인정보 국외 이전 동의',
-    summary: '로그인 안내 메일 발송을 위해 이메일 주소가 국외(미국) 메일 발송 업체로 전송됩니다.',
+    summary: '로그인 안내 메일 발송을 위해 이메일 주소가 메일 발송 업체(Resend, 미국 회사·일본 서버)로 전송되고 30일간 보관됩니다.',
     link: '/privacy#overseas',
   },
   {
