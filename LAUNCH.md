@@ -77,14 +77,25 @@
 | 네이버 웍스 / 구글 워크스페이스 SMTP | 이미 회사 메일을 쓰고 있으면 가능. 하루 발송량 제한이 낮음 | 소량일 때 |
 | Gmail 개인 계정 | 스팸 처리가 잦고 발송 제한이 낮음 | 비권장 |
 
+**완료 (2026-12-09)**: Resend, 도쿄 지역(ap-northeast-1)으로 연결했고, 실제 메일 발송과 로그인까지 확인했습니다.
+- Resend에는 서울 지역이 없습니다. Amazon SES 서울은 새로 나온 AWS "프로젝트"형 계정에서 SES 사용이 막혀 있어 쓰지 않았습니다.
+- 처리방침에는 이렇게 적습니다. 위탁 업체: **Resend, Inc.(미국)** / 발송 서버: **일본 도쿄** / 이전 항목: 이메일 주소 / 목적: 로그인 메일 발송.
+
 아래는 Resend 기준입니다.
 
 ### 2-2. Resend 설정
 1. resend.com에 가입합니다.
-2. **Domains → Add Domain**에서 `nuriworld.kr`을 추가합니다. 메일 발송용 하위 도메인(`mail.nuriworld.kr`)을 써도 됩니다.
-3. Resend가 보여 주는 DNS 레코드(SPF용 TXT, DKIM용 TXT, MX)를 도메인 업체 DNS에 그대로 넣습니다.
+2. **Domains → Add Domain**에서 `nuriworld.kr`을 추가합니다. Region은 Tokyo를 고릅니다. 클릭 추적(click tracking)은 끕니다. 켜 두면 로그인 링크가 바뀝니다.
+3. Resend가 보여 주는 DNS 레코드를 후이즈(whois.co.kr) DNS 관리에 넣습니다. 호스트 칸에는 짧은 이름만 씁니다.
+   - TXT `resend._domainkey`: DKIM
+   - CNAME `send`: `send.forge.rmta.net`
+   - CNAME `rsend`: `rsend-apne1.forge.rmta.net`
+   - TXT `_dmarc`: `v=DMARC1; p=none;`
+   - "Enable receiving"의 MX는 넣지 않습니다. 메일 받기용이라 필요 없습니다.
 4. **Verify**를 눌러 **Verified**가 되면 다음 단계로 갑니다.
 5. **API Keys → Create API Key**로 발송용 키를 만듭니다. 권한은 Sending access면 됩니다. 이 키는 비밀번호와 같으니 채팅이나 문서에 붙이지 마세요.
+   - **주의:** 앱 안의 브라우저 창에서는 복사 버튼이 실제 클립보드에 복사되지 않을 수 있습니다. 그래서 키를 **메모장에 먼저 붙여 넣어 `re_`로 시작하는지 확인한 뒤** Supabase에 넣으세요. 메모장은 저장하지 않고 닫습니다.
+   - 키가 틀리면 Supabase 인증 로그에 `535 Authentication credentials invalid`가 남고, 로그인 화면에는 "메일을 보내지 못했습니다"가 나옵니다.
 
 ### 2-3. Supabase에 연결
 1. **Supabase → Authentication → Emails → SMTP Settings**에서 **Enable custom SMTP**를 켭니다.
@@ -99,11 +110,11 @@
    | Username | `resend` |
    | Password | Resend API 키 |
 
-3. **Save**를 누릅니다.
-4. **Authentication → Rate Limits**에서 시간당 메일 수를 늘립니다. 예: 100.
+3. **Save**를 누릅니다. 저장하면 메일 한도가 자동으로 시간당 30통이 됩니다.
+4. 필요하면 **Authentication → Rate Limits**에서 시간당 메일 수를 더 늘립니다. 예: 100.
 
 ### 2-4. 메일 템플릿 바꾸기 (한국어 + 어느 브라우저에서나 열리는 링크)
-**Authentication → Emails → Templates**에서 **Magic link**와 **Confirm sign up** 두 개를 바꿉니다.
+**Authentication → Emails → Templates**에서 **Magic link or OTP**와 **Confirm sign up** 두 개를 바꿉니다. 둘 다 적용했고, 실제 양식에는 노란 버튼 디자인을 넣었습니다.
 
 - 제목: `[누리기업진단] 고객 포털 로그인 링크`
 - 본문 예시:
